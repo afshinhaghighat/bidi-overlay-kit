@@ -1,0 +1,123 @@
+/*
+ * bidi-overlay-kit — optional default styles.
+ *
+ * Everything uses CSS logical properties (padding-inline, inset-inline-*,
+ * margin-inline-*, text-align: start) so the same rules work in LTR and RTL.
+ * Override the custom properties below to theme it, or skip this file and
+ * style the `.bok-*` classes / data attributes yourself.
+ */
+:root {
+  --bok-bg: #ffffff;
+  --bok-fg: #1d1d1f;
+  --bok-muted: #6b6b76;
+  --bok-border: rgba(0, 0, 0, 0.12);
+  --bok-highlight-bg: #2f6feb;
+  --bok-highlight-fg: #ffffff;
+  --bok-radius: 10px;
+  --bok-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+  --bok-font: inherit;
+  --bok-z: 1000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bok-bg: #1f2024;
+    --bok-fg: #f2f2f5;
+    --bok-muted: #a0a0ab;
+    --bok-border: rgba(255, 255, 255, 0.12);
+    --bok-highlight-bg: #4c8dff;
+  }
+}
+
+.bok-menu,
+.bok-popover {
+  z-index: var(--bok-z);
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  max-inline-size: min(22rem, calc(100vw - 16px));
+  overflow: auto;
+  background: var(--bok-bg);
+  color: var(--bok-fg);
+  font: var(--bok-font);
+  border: 1px solid var(--bok-border);
+  border-radius: var(--bok-radius);
+  box-shadow: var(--bok-shadow);
+  text-align: start;
+  outline: none;
+}
+
+.bok-menu {
+  padding-block: 4px;
+  padding-inline: 4px;
+}
+
+.bok-popover {
+  padding-block: 12px;
+  padding-inline: 14px;
+}
+
+.bok-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 7px;
+  padding-inline: 10px;
+  border-radius: calc(var(--bok-radius) - 4px);
+  cursor: default;
+  user-select: none;
+  outline: none;
+  line-height: 1.3;
+}
+
+.bok-menu-item:focus,
+.bok-menu-item[data-state='open'] {
+  background: var(--bok-highlight-bg);
+  color: var(--bok-highlight-fg);
+}
+
+.bok-menu-item[aria-disabled='true'] {
+  color: var(--bok-muted);
+  opacity: 0.6;
+}
+
+/* Submenu indicator: points to the inline end, so it mirrors in RTL. */
+.bok-menu-item[aria-haspopup='menu']::after {
+  content: '›';
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
+  font-size: 1.1em;
+  line-height: 1;
+}
+.bok-menu-item[aria-haspopup='menu']:dir(rtl)::after {
+  content: '‹';
+}
+
+.bok-menu-separator {
+  block-size: 1px;
+  margin-block: 4px;
+  margin-inline: 6px;
+  background: var(--bok-border);
+}
+
+.bok-menu-label {
+  padding-block: 6px 2px;
+  padding-inline: 10px;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--bok-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bok-menu[data-state='open'],
+  .bok-popover[data-state='open'] {
+    animation: bok-in 120ms ease-out;
+  }
+}
+
+@keyframes bok-in {
+  from {
+    opacity: 0;
+    scale: 0.97; /* individual property: does not fight Floating UI's positioning transform */
+  }
+}
