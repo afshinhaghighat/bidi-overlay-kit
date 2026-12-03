@@ -1,0 +1,111 @@
+{
+  "name": "bidi-overlay-kit",
+  "version": "0.1.0",
+  "description": "Direction-aware React menus and popovers that position and navigate correctly in RTL, LTR and mixed-direction pages. Logical placements, Floating UI under the hood.",
+  "keywords": [
+    "rtl",
+    "bidi",
+    "bidirectional",
+    "direction",
+    "persian",
+    "farsi",
+    "arabic",
+    "hebrew",
+    "react",
+    "menu",
+    "popover",
+    "dropdown",
+    "overlay",
+    "floating-ui",
+    "logical-properties",
+    "accessibility",
+    "a11y"
+  ],
+  "license": "MIT",
+  "author": "Afshin Haghighatnia (https://afshin.dev)",
+  "homepage": "https://afshinhaghighat.github.io/bidi-overlay-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/bidi-overlay-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afshinhaghighat/bidi-overlay-kit/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup && cp src/styles.css dist/styles.css",
+    "dev": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "demo:preview": "vite preview --config demo/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:acceptance": "node scripts/acceptance.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.4",
+    "@floating-ui/react-dom": "^2.1.6"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^26.1.0",
+    "playwright": "1.63.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}
