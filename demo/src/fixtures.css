@@ -1,0 +1,16 @@
+body { margin: 0; font-family: system-ui, 'Vazirmatn', sans-serif; }
+main { padding-block: 16px; }
+h1, h2 { padding-inline: 16px; }
+h2 { font-size: 15px; font-weight: 600; }
+section { margin-block-end: 40px; }
+section > button { margin-inline: 16px; margin-block-start: 8px; }
+.edge-row, .center-row { display: flex; padding-block: 8px; }
+/* Trigger flush against its logical start edge (justify-content: start). */
+.edge-row { justify-content: flex-start; }
+/* Trigger flush against its logical end edge. */
+.edge-row-end { justify-content: flex-end; }
+.center-row { justify-content: center; }
+.scroller { margin-inline: 16px; block-size: 220px; overflow: auto; border: 1px solid #ccc; }
+.tall { block-size: 900px; }
+.pad { block-size: 300px; }
+.btn { font: inherit; padding: 6px 14px; }
