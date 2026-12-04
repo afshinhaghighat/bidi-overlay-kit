@@ -282,7 +282,7 @@ code {
   color: var(--muted-fg);
 }
 .hero h1 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 650;
   font-size: clamp(2.3rem, 5.2vw, 3.9rem);
   line-height: 1.08;
@@ -451,7 +451,7 @@ code {
   padding-block: 56px 8px;
 }
 .section h2 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 650;
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 3.2vw, 2.1rem);
@@ -755,7 +755,7 @@ code {
   padding: 24px;
 }
 .doc h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   margin-block-start: 0;
 }
 .doc.nested {
