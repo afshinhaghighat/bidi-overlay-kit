@@ -9,6 +9,8 @@
 
 **▶ Live demo: [afshinhaghighat.github.io/bidi-overlay-kit](https://afshinhaghighat.github.io/bidi-overlay-kit/)**
 
+[![Bidi Overlay Kit demo: the same menu component open in a Hebrew toolbar, cascading its submenu to the left](./docs/images/demo-hero.png)](https://afshinhaghighat.github.io/bidi-overlay-kit/)
+
 You describe where an overlay goes in *logical* terms, such as `block-end-start` ("below the trigger,
 aligned to its start edge"). The kit reads each trigger's computed text direction and turns that
 into physical coordinates at render time. A Persian menu inside an English page opens to the right
@@ -45,6 +47,8 @@ cuts them off from the trigger's DOM ancestors. Then:
 - submenus open to the right, *away* from the reading direction;
 - <kbd>→</kbd> opens a submenu that sits on the left;
 - the portaled list loses `dir`, so its Persian text and punctuation render in LTR order.
+
+![A typical overlay next to Bidi Overlay Kit in the same RTL container](./docs/images/before-after.png)
 
 Bidi Overlay Kit fixes these by keeping direction **per trigger**:
 
