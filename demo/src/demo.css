@@ -100,10 +100,11 @@ body {
   overflow-x: hidden;
 }
 :lang(fa) {
-  font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+  /* No allowed web font covers Persian script, so Persian falls back to the system's own font. */
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 :lang(he) {
-  font-family: 'Noto Sans Hebrew', 'Inter', system-ui, sans-serif;
+  font-family: 'Open Sans', 'Inter', system-ui, sans-serif; /* Open Sans covers Hebrew */
 }
 a {
   color: var(--ltr);
@@ -295,7 +296,7 @@ code {
 }
 .rtl-word {
   color: var(--rtl);
-  font-family: 'Vazirmatn', sans-serif;
+  font-family: inherit;
   font-weight: 700;
 }
 .tagline {
