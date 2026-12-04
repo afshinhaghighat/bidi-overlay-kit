@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/afshinhaghighat/bidi-overlay-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/afshinhaghighat/bidi-overlay-kit/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/afshinhaghighat/bidi-overlay-kit)](./LICENSE)
-[![types](https://img.shields.io/npm/types/bidi-overlay-kit.svg)](./docs/API.md)
+[![TypeScript](https://img.shields.io/badge/types-TypeScript-3178c6)](./docs/API.md)
+[![demo](https://github.com/afshinhaghighat/bidi-overlay-kit/actions/workflows/pages.yml/badge.svg)](https://afshinhaghighat.github.io/bidi-overlay-kit/)
 
 **React menus and popovers that position and navigate correctly in RTL, LTR and mixed-direction pages.**
 
