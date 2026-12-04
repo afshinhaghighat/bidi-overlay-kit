@@ -116,7 +116,13 @@ for (const viewport of [
     await settle(page);
     let t = await box(page, 'toggle-trigger');
     let m = await box(page, 'toggle-menu');
-    check(`A2 [${viewport.label}] LTR: left edges aligned`, near(m.left, t.left), `menu.left=${m.left.toFixed(1)} trigger.left=${t.left.toFixed(1)}`);
+    // Start-aligned unless the menu had to shift back inside the viewport padding (narrow phones).
+    const shiftedLtr = t.left + m.width > vw - PADDING + TOL;
+    check(
+      `A2 [${viewport.label}] LTR: left edges aligned (or shifted into view)`,
+      near(m.left, t.left) || (shiftedLtr && near(m.right, vw - PADDING)),
+      `menu.left=${m.left.toFixed(1)} trigger.left=${t.left.toFixed(1)}${shiftedLtr ? ' shifted' : ''}`,
+    );
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown'); // "Open recent"
     await page.keyboard.press('ArrowRight');
@@ -136,7 +142,12 @@ for (const viewport of [
     await settle(page);
     t = await box(page, 'toggle-trigger');
     m = await box(page, 'toggle-menu');
-    check(`A2 [${viewport.label}] RTL: right edges aligned (mirrored)`, near(m.right, t.right), `menu.right=${m.right.toFixed(1)} trigger.right=${t.right.toFixed(1)}`);
+    const shiftedRtl = t.right - m.width < PADDING - TOL;
+    check(
+      `A2 [${viewport.label}] RTL: right edges aligned (mirrored, or shifted into view)`,
+      near(m.right, t.right) || (shiftedRtl && near(m.left, PADDING)),
+      `menu.right=${m.right.toFixed(1)} trigger.right=${t.right.toFixed(1)}${shiftedRtl ? ' shifted' : ''}`,
+    );
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowRight'); // must NOT open in RTL
