@@ -26,6 +26,8 @@ says which edge of the trigger it lines up with along the other axis.
 
 ### Supported alignment examples
 
+![All 12 logical placements around one RTL trigger](./images/placement-compass.png)
+
 | Logical | LTR | RTL | Picture (T = trigger, ▭ = overlay) |
 | --- | --- | --- | --- |
 | `block-end-start` *(menu default)* | `bottom-start` | `bottom-end` | LTR: `T` over `▭` with left edges flush · RTL: right edges flush |
