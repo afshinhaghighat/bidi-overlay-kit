@@ -1,6 +1,5 @@
 # Bidi Overlay Kit
 
-[![npm](https://img.shields.io/npm/v/bidi-overlay-kit.svg)](https://www.npmjs.com/package/bidi-overlay-kit)
 [![CI](https://github.com/afshinhaghighat/bidi-overlay-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/afshinhaghighat/bidi-overlay-kit/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/bidi-overlay-kit.svg)](./LICENSE)
 [![types](https://img.shields.io/npm/types/bidi-overlay-kit.svg)](./docs/API.md)
