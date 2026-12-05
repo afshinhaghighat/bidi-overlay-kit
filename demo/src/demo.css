@@ -95,16 +95,16 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.6 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 16px/1.6 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 :lang(fa) {
   /* No allowed web font covers Persian script, so Persian falls back to the system's own font. */
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 :lang(he) {
-  font-family: 'Open Sans', 'Inter', system-ui, sans-serif; /* Open Sans covers Hebrew */
+  font-family: 'Open Sans', system-ui, sans-serif; /* Open Sans covers Hebrew */
 }
 a {
   color: var(--ltr);
@@ -228,7 +228,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
@@ -283,8 +283,8 @@ code {
   color: var(--muted-fg);
 }
 .hero h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 650;
+  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700;
   font-size: clamp(2.3rem, 5.2vw, 3.9rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -292,7 +292,6 @@ code {
 }
 .ltr-word {
   color: var(--ltr);
-  font-style: italic;
 }
 .rtl-word {
   color: var(--rtl);
@@ -330,7 +329,7 @@ code {
   opacity: 0.5;
 }
 .install-copy {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 8px;
@@ -452,8 +451,8 @@ code {
   padding-block: 56px 8px;
 }
 .section h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 650;
+  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700;
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 3.2vw, 2.1rem);
   letter-spacing: -0.02em;
@@ -710,7 +709,7 @@ code {
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 1px 3px rgba(40, 30, 10, 0.18);
-  font-weight: 650;
+  font-weight: 700;
 }
 .stage {
   display: flex;
@@ -756,7 +755,7 @@ code {
   padding: 24px;
 }
 .doc h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   margin-block-start: 0;
 }
 .doc.nested {
