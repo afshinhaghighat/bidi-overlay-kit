@@ -365,9 +365,9 @@ function CopyInstall() {
 function Logo() {
   return (
     <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="var(--ink)" />
-      <path d="M9 15h17l-4.5-4.5" stroke="var(--ltr)" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M31 25H14l4.5 4.5" stroke="var(--rtl)" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <rect width="40" height="40" rx="10" fill="#1e3a8a" />
+      <path d="M9 15h17l-4.5-4.5" stroke="#ffffff" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M31 25H14l4.5 4.5" stroke="#eab308" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -543,8 +543,9 @@ export function App() {
         >
           <Themes />
           <pre className="code">{`.theme-saffron {
-  --bok-bg: #fff8ee;
-  --bok-highlight-bg: #d9730d;
+  --bok-bg: #ffffff;
+  --bok-highlight-bg: #eab308;
+  --bok-highlight-fg: #1e1b4b;
   --bok-radius: 16px;
 }
 <MenuList className="bok-menu theme-saffron">…</MenuList>`}</pre>
