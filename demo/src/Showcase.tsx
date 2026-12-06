@@ -274,11 +274,11 @@ export function KeyboardLab() {
 /* Theming                                                             */
 /* ------------------------------------------------------------------ */
 
-const THEMES: Array<{ id: string; name: string; lang: 'en' | 'fa' | 'he'; note: ReactNode }> = [
+const THEMES: Array<{ id: string; name: string; lang: 'en' | 'fa'; note: ReactNode }> = [
   { id: 'paper', name: 'Paper', lang: 'en', note: 'The bundled styles.css, as shipped' },
   { id: 'midnight', name: 'Midnight', lang: 'fa', note: 'Six custom properties changed' },
-  { id: 'saffron', name: 'Saffron', lang: 'fa', note: 'Warm accent, larger radius' },
-  { id: 'mint', name: 'Mint', lang: 'he', note: 'Compact, square, mono labels' },
+  { id: 'saffron', name: 'Saffron', lang: 'fa', note: 'Saffron accent, larger radius' },
+  { id: 'mint', name: 'Mint', lang: 'fa', note: 'Compact, square, mono labels' },
 ];
 
 export function Themes() {

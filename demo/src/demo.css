@@ -2,82 +2,91 @@
 /* Tokens                                                              */
 /* ================================================================== */
 :root {
-  --paper: #faf6ef;
-  --paper-2: #f3ede2;
-  --surface: #fffdf9;
-  --ink: #1d1b18;
-  --ink-2: #4a463f;
-  --muted-fg: #7a7368;
-  --line: rgba(60, 45, 20, 0.12);
-  --line-strong: rgba(60, 45, 20, 0.22);
-  --ltr: #3e5bd8; /* indigo — left to right */
-  --rtl: #d9730d; /* saffron — right to left */
+  --paper: #f5f7ff;
+  --paper-2: #ebeffc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted-fg: #5b6478;
+  --line: rgba(30, 58, 138, 0.12);
+  --line-strong: rgba(30, 58, 138, 0.22);
+  --ltr: #1e3a8a; /* lapis — left to right */
+  --ltr-fg: #ffffff;
+  --rtl: #eab308; /* saffron — right to left */
+  --rtl-ink: #9a7300;
+  --rtl-fg: #1e1b4b;
   --good: #15803d;
-  --bad: #c2410c;
-  --code-bg: #f1ebdf;
+  --bad: #be123c;
+  --code-bg: #edf0fa;
   --radius: 16px;
-  --shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 8px 24px rgba(40, 30, 10, 0.06);
-  --shadow-lg: 0 2px 4px rgba(40, 30, 10, 0.06), 0 24px 60px rgba(40, 30, 10, 0.14);
+  --shadow: 0 1px 2px rgba(15, 23, 60, 0.06), 0 8px 24px rgba(15, 23, 60, 0.06);
+  --shadow-lg: 0 2px 4px rgba(15, 23, 60, 0.06), 0 24px 60px rgba(15, 23, 60, 0.14);
   color-scheme: light;
 
   /* library theme */
-  --bok-bg: #fffdf9;
-  --bok-fg: #1d1b18;
-  --bok-muted: #7a7368;
-  --bok-border: rgba(60, 45, 20, 0.14);
-  --bok-highlight-bg: #3e5bd8;
+  --bok-bg: #ffffff;
+  --bok-fg: #0f172a;
+  --bok-muted: #5b6478;
+  --bok-border: rgba(30, 58, 138, 0.14);
+  --bok-highlight-bg: #1e3a8a;
   --bok-radius: 12px;
-  --bok-shadow: 0 2px 6px rgba(40, 30, 10, 0.08), 0 18px 40px rgba(40, 30, 10, 0.16);
+  --bok-shadow: 0 2px 6px rgba(15, 23, 60, 0.08), 0 18px 40px rgba(15, 23, 60, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #15140f;
-    --paper-2: #1c1a14;
-    --surface: #211f19;
-    --ink: #f3eee4;
-    --ink-2: #cfc8bb;
-    --muted-fg: #9d9587;
-    --line: rgba(255, 240, 210, 0.1);
-    --line-strong: rgba(255, 240, 210, 0.2);
-    --ltr: #8197ff;
-    --rtl: #f59e3b;
+    --paper: #0a1024;
+    --paper-2: #0f1730;
+    --surface: #141d3a;
+    --ink: #e8ecf8;
+    --ink-2: #c1c9e0;
+    --muted-fg: #8d97b5;
+    --line: rgba(180, 200, 255, 0.1);
+    --line-strong: rgba(180, 200, 255, 0.2);
+    --ltr: #93a8f4;
+    --ltr-fg: #0a1024;
+    --rtl: #facc15;
+    --rtl-ink: #facc15;
+    --rtl-fg: #1e1b4b;
     --good: #4ade80;
-    --bad: #fb923c;
-    --code-bg: #29261f;
+    --bad: #fb7185;
+    --code-bg: #0c1430;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
-    --bok-bg: #26241d;
-    --bok-fg: #f3eee4;
-    --bok-muted: #9d9587;
-    --bok-border: rgba(255, 240, 210, 0.12);
-    --bok-highlight-bg: #5b74f0;
+    --bok-bg: #18223f;
+    --bok-fg: #e8ecf8;
+    --bok-muted: #8d97b5;
+    --bok-border: rgba(180, 200, 255, 0.12);
+    --bok-highlight-bg: #3b5bdb;
     --bok-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
   }
 }
 :root[data-theme='dark'] {
-  --paper: #15140f;
-  --paper-2: #1c1a14;
-  --surface: #211f19;
-  --ink: #f3eee4;
-  --ink-2: #cfc8bb;
-  --muted-fg: #9d9587;
-  --line: rgba(255, 240, 210, 0.1);
-  --line-strong: rgba(255, 240, 210, 0.2);
-  --ltr: #8197ff;
-  --rtl: #f59e3b;
+  --paper: #0a1024;
+  --paper-2: #0f1730;
+  --surface: #141d3a;
+  --ink: #e8ecf8;
+  --ink-2: #c1c9e0;
+  --muted-fg: #8d97b5;
+  --line: rgba(180, 200, 255, 0.1);
+  --line-strong: rgba(180, 200, 255, 0.2);
+  --ltr: #93a8f4;
+  --ltr-fg: #0a1024;
+  --rtl: #facc15;
+  --rtl-ink: #facc15;
+  --rtl-fg: #1e1b4b;
   --good: #4ade80;
-  --bad: #fb923c;
-  --code-bg: #29261f;
+  --bad: #fb7185;
+  --code-bg: #0c1430;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
-  --bok-bg: #26241d;
-  --bok-fg: #f3eee4;
-  --bok-muted: #9d9587;
-  --bok-border: rgba(255, 240, 210, 0.12);
-  --bok-highlight-bg: #5b74f0;
+  --bok-bg: #18223f;
+  --bok-fg: #e8ecf8;
+  --bok-muted: #8d97b5;
+  --bok-border: rgba(180, 200, 255, 0.12);
+  --bok-highlight-bg: #3b5bdb;
   --bok-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -95,16 +104,13 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.6 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 16px/1.6 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 :lang(fa) {
-  /* No allowed web font covers Persian script, so Persian falls back to the system's own font. */
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-}
-:lang(he) {
-  font-family: 'Open Sans', 'Inter', system-ui, sans-serif; /* Open Sans covers Hebrew */
+  /* Lahzeh only covers Persian (Arabic-block) code points (see fonts.css), so Latin inside Persian copy stays in Open Sans. */
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 a {
   color: var(--ltr);
@@ -154,7 +160,7 @@ code {
   padding-block: 8px;
   padding-inline: 16px;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(40, 30, 10, 0.05);
+  box-shadow: 0 1px 0 rgba(15, 23, 60, 0.05);
   transition: transform 120ms, border-color 120ms, box-shadow 120ms, background 120ms;
 }
 .btn:hover {
@@ -171,12 +177,12 @@ code {
 .btn-ltr {
   background: var(--ltr);
   border-color: var(--ltr);
-  color: #fff;
+  color: var(--ltr-fg);
 }
 .btn-rtl {
   background: var(--rtl);
   border-color: var(--rtl);
-  color: #fff;
+  color: var(--rtl-fg);
 }
 .btn-rtl[aria-expanded='true'] {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--rtl) 25%, transparent);
@@ -228,7 +234,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
@@ -263,7 +269,7 @@ code {
   inset: 0;
   opacity: 0.55;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23b08a4a' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Cpath d='M40 18 L58 22 L62 40 L58 58 L40 62 L22 58 L18 40 L22 22 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Cpath d='M40 18 L58 22 L62 40 L58 58 L40 62 L22 58 L18 40 L22 22 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
   mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
 }
@@ -283,8 +289,8 @@ code {
   color: var(--muted-fg);
 }
 .hero h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 650;
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700;
   font-size: clamp(2.3rem, 5.2vw, 3.9rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -292,10 +298,9 @@ code {
 }
 .ltr-word {
   color: var(--ltr);
-  font-style: italic;
 }
 .rtl-word {
-  color: var(--rtl);
+  color: var(--rtl-ink);
   font-family: inherit;
   font-weight: 700;
 }
@@ -330,7 +335,7 @@ code {
   opacity: 0.5;
 }
 .install-copy {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lahzeh', 'Open Sans', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 8px;
@@ -369,9 +374,6 @@ code {
 .window.rtl {
   justify-self: end;
   border-color: color-mix(in srgb, var(--rtl) 30%, var(--line));
-}
-.window.he {
-  justify-self: center;
 }
 .window-bar {
   display: flex;
@@ -452,8 +454,8 @@ code {
   padding-block: 56px 8px;
 }
 .section h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 650;
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700;
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 3.2vw, 2.1rem);
   letter-spacing: -0.02em;
@@ -594,12 +596,13 @@ code {
   padding-inline: 16px;
   border-radius: 14px;
   background: linear-gradient(135deg, color-mix(in srgb, var(--ltr) 92%, #000), var(--ltr));
-  color: #fff;
+  color: var(--ltr-fg);
   box-shadow: var(--shadow-lg);
   transition: background 300ms;
 }
 .compass-trigger.is-rtl {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--rtl) 90%, #000), var(--rtl));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--rtl) 82%, #fff), var(--rtl));
+  color: var(--rtl-fg);
 }
 .compass-trigger strong {
   font-size: 1.2rem;
@@ -709,8 +712,8 @@ code {
 .segmented button.active {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(40, 30, 10, 0.18);
-  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(15, 23, 60, 0.18);
+  font-weight: 700;
 }
 .stage {
   display: flex;
@@ -756,7 +759,7 @@ code {
   padding: 24px;
 }
 .doc h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   margin-block-start: 0;
 }
 .doc.nested {
@@ -932,12 +935,13 @@ kbd {
   color: #9aa3c2;
 }
 .theme-card-saffron {
-  background: #fff4e3;
-  border-color: #f6d9ae;
-  color: #3b2508;
+  background: #ffffff;
+  border-color: #fde68a;
+  border-block-start: 4px solid #eab308;
+  color: #0f172a;
 }
 .theme-card-saffron .muted {
-  color: #8a6430;
+  color: #5b6478;
 }
 .theme-card-mint {
   background: #ecfbf4;
@@ -953,9 +957,9 @@ kbd {
   border-color: #3a4370;
 }
 .theme-btn-saffron {
-  background: #d9730d;
-  color: #fff;
-  border-color: #d9730d;
+  background: #eab308;
+  color: #1e1b4b;
+  border-color: #eab308;
   border-radius: 999px;
 }
 .theme-btn-mint {
@@ -963,7 +967,8 @@ kbd {
   color: #fff;
   border-color: #0f9f6e;
   border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Monospace fonts have no Persian glyphs; Lahzeh keeps the letters joined. */
+  font-family: 'Lahzeh', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 .bok-menu.theme-midnight {
   --bok-bg: #1b2034;
@@ -974,11 +979,12 @@ kbd {
   --bok-shadow: 0 20px 50px rgba(5, 8, 20, 0.6);
 }
 .bok-menu.theme-saffron {
-  --bok-bg: #fff8ee;
-  --bok-fg: #3b2508;
-  --bok-muted: #a07a45;
-  --bok-border: #f1d3a5;
-  --bok-highlight-bg: #d9730d;
+  --bok-bg: #ffffff;
+  --bok-fg: #0f172a;
+  --bok-muted: #6b7280;
+  --bok-border: #fde68a;
+  --bok-highlight-bg: #eab308;
+  --bok-highlight-fg: #1e1b4b;
   --bok-radius: 16px;
 }
 .bok-menu.theme-mint {

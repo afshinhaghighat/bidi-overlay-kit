@@ -9,7 +9,7 @@
 
 **▶ Live demo: [afshinhaghighat.github.io/bidi-overlay-kit](https://afshinhaghighat.github.io/bidi-overlay-kit/)**
 
-[![Bidi Overlay Kit demo: the same menu component open in a Hebrew toolbar, cascading its submenu to the left](./docs/images/demo-hero.png)](https://afshinhaghighat.github.io/bidi-overlay-kit/)
+[![Bidi Overlay Kit demo: the same menu component open in a Persian toolbar set in Lahzeh, cascading its submenu to the left](./docs/images/demo-hero.png)](https://afshinhaghighat.github.io/bidi-overlay-kit/)
 
 You describe where an overlay goes in *logical* terms, such as `block-end-start` ("below the trigger,
 aligned to its start edge"). The kit reads each trigger's computed text direction and turns that
@@ -39,8 +39,8 @@ to it cascades right and uses <kbd>→</kbd>. You write the same component for b
 ## Why
 
 Most overlay libraries assume one page-wide direction, or they take it from the *floating* element.
-Real products mix directions: a Persian comment thread in an English dashboard, a Hebrew toolbar in a
-CMS, or an English code menu inside Arabic docs. Overlays are usually portaled to `<body>`, which
+Real products mix directions: a Persian comment thread in an English dashboard, a Persian toolbar in a
+CMS, or an English code menu inside Persian docs. Overlays are usually portaled to `<body>`, which
 cuts them off from the trigger's DOM ancestors. Then:
 
 - `bottom-start` lines up with the trigger's **left** edge even when the trigger is RTL;
@@ -111,11 +111,10 @@ export function FileMenu() {
   );
 }
 
-// Same component, three directions:
+// Same component, both directions:
 <>
   <section dir="ltr"><FileMenu /></section>
   <section dir="rtl" lang="fa"><FileMenu /></section>
-  <section dir="rtl" lang="he"><FileMenu /></section>
 </>
 ```
 
@@ -241,7 +240,7 @@ function Tooltip({ label, children }) {
 | <kbd>←</kbd> | <kbd>→</kbd> | submenu | Close it, return focus to its trigger |
 | <kbd>Esc</kbd> | same | any list | Close **this level** only, return focus to its trigger |
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | same | any list | Close the **whole tree**, focus the control after / before the root trigger |
-| letters | letters | list | Type-ahead to the next matching item (works for Persian and Hebrew) |
+| letters | letters | list | Type-ahead to the next matching item (works for Persian and any other script) |
 | <kbd>Enter</kbd> <kbd>Space</kbd> / click | same | item | `onSelect`, then close everything and refocus the root trigger |
 
 Pointer users get hover-to-open submenus after 120 ms, and hovering an item focuses it. A
@@ -307,8 +306,8 @@ npm run dev            # demo at http://localhost:5173/bidi-overlay-kit/
 The demo has four fixture groups:
 
 - a **playground** where you pick direction, language, edge position and placement;
-- a **mixed-direction page** with Persian and Hebrew toolbars in an English article, and an English toolbar inside a Persian paragraph;
-- **scroll containers** with Persian, English, Hebrew and mixed fixtures;
+- a **mixed-direction page** with a Persian toolbar in an English article, and an English toolbar inside a Persian paragraph;
+- **scroll containers** with Persian, English and mixed fixtures;
 - **popovers** and the **hook**.
 
 A bare [acceptance fixtures page](https://afshinhaghighat.github.io/bidi-overlay-kit/fixtures.html)
@@ -386,6 +385,12 @@ Evergreen browsers (Chrome/Edge 105+, Firefox 110+, Safari 16.4+). The optional 
 
 Issues and PRs are welcome. Run `npm test`, `npm run typecheck` and `npm run test:acceptance` before
 opening a PR, and add an entry to [CHANGELOG.md](./CHANGELOG.md).
+
+## Credits
+
+Persian text in the demo is set in [Lahzeh](https://fontiran.com) by Hossein Heidari, a
+variable Persian-Latin typeface used under license and self-hosted in `demo/public/fonts/lahzeh/`.
+The font is only part of the demo site, not the npm package.
 
 ## License
 

@@ -1,0 +1,23 @@
+/*
+ * Lahzeh for Persian text.
+ *
+ * The unicode-range limits this face to the Unicode blocks Persian uses, so putting
+ * 'Lahzeh' first in a font stack only changes Persian glyphs: Latin letters and digits outside the Arabic
+ * blocks keep falling through to Open Sans.
+ */
+@font-face {
+  font-family: 'Lahzeh';
+  src:
+    url('/fonts/lahzeh/Lahzeh-FamilyVF.woff2') format('woff2'),
+    url('/fonts/lahzeh/Lahzeh-FamilyVF.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, /* Arabic */
+    U+0750-077F, /* Arabic Supplement */
+    U+08A0-08FF, /* Arabic Extended-A */
+    U+200C-200F, /* ZWNJ, ZWJ, LRM, RLM */
+    U+FB50-FDFF, /* Arabic Presentation Forms-A */
+    U+FE70-FEFF; /* Arabic Presentation Forms-B */
+}

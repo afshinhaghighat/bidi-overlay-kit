@@ -1,6 +1,6 @@
 import { Menu, MenuGroup, MenuItem, MenuList, MenuSeparator, MenuTrigger, type LogicalPlacement } from 'bidi-overlay-kit';
 
-export type Lang = 'en' | 'fa' | 'he';
+export type Lang = 'en' | 'fa';
 
 export const copy = {
   en: {
@@ -46,28 +46,6 @@ export const copy = {
     rename: 'تغییر نام',
     disabled: 'حذف (بدون دسترسی)',
     exit: 'بستن',
-  },
-  he: {
-    trigger: 'קובץ',
-    new: 'מסמך חדש',
-    open: 'פתיחה…',
-    recent: 'קבצים אחרונים',
-    recent1: 'דוח רבעוני.docx',
-    recent2: 'מסלול טיול.pdf',
-    more: 'קבצים נוספים',
-    archive: 'ארכיון 2024',
-    archive2: 'ארכיון 2023',
-    share: 'שיתוף',
-    email: 'דוא״ל',
-    link: 'העתקת קישור',
-    export: 'ייצוא בתור',
-    pdf: 'PDF',
-    html: 'HTML',
-    md: 'Markdown',
-    group: 'מסמך',
-    rename: 'שינוי שם',
-    disabled: 'מחיקה (אין הרשאה)',
-    exit: 'סגירה',
   },
 } satisfies Record<Lang, Record<string, string>>;
 

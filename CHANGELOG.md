@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Demo: refreshed color palette (lapis and saffron) and typography (Open Sans).
+- Demo: Persian text now uses the Lahzeh variable typeface, self-hosted and scoped to Persian characters.
+- Demo: every right-to-left sample is now Persian; the Hebrew samples were removed.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
