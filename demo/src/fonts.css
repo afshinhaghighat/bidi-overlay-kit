@@ -2,8 +2,8 @@
  * Lahzeh for Persian text.
  *
  * The unicode-range limits this face to the Unicode blocks Persian uses, so putting
- * 'Lahzeh' first in a font stack only changes Persian glyphs: Latin, Hebrew and
- * digits outside the Arabic blocks keep falling through to Open Sans.
+ * 'Lahzeh' first in a font stack only changes Persian glyphs: Latin letters and digits outside the Arabic
+ * blocks keep falling through to Open Sans.
  */
 @font-face {
   font-family: 'Lahzeh';
