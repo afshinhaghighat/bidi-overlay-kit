@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { ArrowLeftRight, FlipHorizontal2, Keyboard, Languages, Layers, Moon, Scaling, Sun, type LucideIcon } from 'lucide-react';
 import {
   LOGICAL_PLACEMENTS,
   Popover,
@@ -330,11 +331,7 @@ function ThemeToggle() {
     theme === 'dark' || (theme === null && typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches);
   return (
     <button className="icon-btn" aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(isDark ? 'light' : 'dark')}>
-      {isDark ? (
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" /><g stroke="currentColor" strokeWidth="2" strokeLinecap="round">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1="12" y1="2.5" x2="12" y2="4.5" transform={`rotate(${a} 12 12)`} />)}</g></svg>
-      ) : (
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor" /></svg>
-      )}
+      {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 }
@@ -370,13 +367,13 @@ function Logo() {
   );
 }
 
-const FEATURES: Array<{ icon: string; title: string; body: string }> = [
-  { icon: '⇆', title: 'Logical placements', body: 'Twelve placements, such as block-end-start and inline-end, that mirror with direction the way CSS logical properties do.' },
-  { icon: '◐', title: 'Direction per trigger', body: 'Read from each trigger’s computed direction, and updated live when a dir attribute changes anywhere up the tree.' },
-  { icon: '⤢', title: 'Flip, shift and fit', body: 'Stays inside the viewport near either edge. Flips to the other side when space runs out and caps its height to what is left.' },
-  { icon: '↻', title: 'Scroll and resize', body: 'Repositions on scroll in nested containers, on window resize and on layout shifts.' },
-  { icon: '⌨', title: 'Mirrored keyboard', body: 'WAI-ARIA menu button with submenus. ← and → swap in RTL, Escape closes one level, Tab moves on cleanly.' },
-  { icon: '⧉', title: 'Portal-safe', body: 'Rendered at the end of <body>, carrying the trigger’s dir with it, so Persian text renders correctly.' },
+const FEATURES: Array<{ icon: LucideIcon; title: string; body: string }> = [
+  { icon: ArrowLeftRight, title: 'Logical placements', body: 'Twelve placements, such as block-end-start and inline-end, that mirror with direction the way CSS logical properties do.' },
+  { icon: Languages, title: 'Direction per trigger', body: 'Read from each trigger’s computed direction, and updated live when a dir attribute changes anywhere up the tree.' },
+  { icon: FlipHorizontal2, title: 'Flip, shift and fit', body: 'Stays inside the viewport near either edge. Flips to the other side when space runs out and caps its height to what is left.' },
+  { icon: Scaling, title: 'Scroll and resize', body: 'Repositions on scroll in nested containers, on window resize and on layout shifts.' },
+  { icon: Keyboard, title: 'Mirrored keyboard', body: 'WAI-ARIA menu button with submenus. ← and → swap in RTL, Escape closes one level, Tab moves on cleanly.' },
+  { icon: Layers, title: 'Portal-safe', body: 'Rendered at the end of <body>, carrying the trigger’s dir with it, so Persian text renders correctly.' },
 ];
 
 export function App() {
@@ -466,7 +463,7 @@ export function App() {
           {FEATURES.map((f) => (
             <div key={f.title} className="feature">
               <span className="feature-icon" aria-hidden="true">
-                {f.icon}
+                <f.icon size={20} strokeWidth={2} />
               </span>
               <h3>{f.title}</h3>
               <p>{f.body}</p>
