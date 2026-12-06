@@ -387,6 +387,12 @@ Evergreen browsers (Chrome/Edge 105+, Firefox 110+, Safari 16.4+). The optional 
 Issues and PRs are welcome. Run `npm test`, `npm run typecheck` and `npm run test:acceptance` before
 opening a PR, and add an entry to [CHANGELOG.md](./CHANGELOG.md).
 
+## Credits
+
+Persian text in the demo is set in [Lahzeh](https://fontiran.com) by Hossein Heidari, a
+variable Persian-Latin typeface used under license and self-hosted in `demo/public/fonts/lahzeh/`.
+The font is only part of the demo site, not the npm package.
+
 ## License
 
 [MIT](./LICENSE) © [Afshin Haghighatnia](https://afshin.dev)
