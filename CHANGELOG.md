@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows
 - Demo: refreshed color palette (lapis and saffron) and typography (Open Sans).
 - Demo: Persian text now uses the Lahzeh variable typeface, self-hosted and scoped to Persian characters.
 - Demo: icons now come from Lucide.
+- Submenu indicator is now a Lucide chevron drawn with a CSS mask (follows the item's text color and mirrors in RTL), replacing the `›`/`‹` glyphs.
 - Demo: every right-to-left sample is now Persian; the Hebrew samples were removed.
 
 ## [0.1.0] - 2026-12-03
