@@ -80,16 +80,20 @@
   opacity: 0.6;
 }
 
-/* Submenu indicator: points to the inline end, so it mirrors in RTL. */
+/* Submenu indicator: a Lucide chevron (https://lucide.dev, ISC) drawn with a CSS mask so it
+   takes the item's text color. It points to the inline end, so it mirrors in RTL. */
 .bok-menu-item[aria-haspopup='menu']::after {
-  content: '›';
+  content: '';
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
   margin-inline-start: auto;
-  padding-inline-start: 12px;
-  font-size: 1.1em;
-  line-height: 1;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .bok-menu-item[aria-haspopup='menu']:dir(rtl)::after {
-  content: '‹';
+  transform: scaleX(-1);
 }
 
 .bok-menu-separator {
