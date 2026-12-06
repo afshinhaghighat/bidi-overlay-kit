@@ -459,18 +459,6 @@ export function App() {
                 <span className="window-hint">باز شدن به چپ، ← برای زیرمنو</span>
               </div>
             </div>
-            <div className="window he" dir="rtl" lang="he">
-              <div className="window-bar">
-                <i />
-                <i />
-                <i />
-                <span dir="ltr">dir="rtl" lang="he"</span>
-              </div>
-              <div className="window-body">
-                <FileMenu lang="he" triggerClassName="btn btn-rtl" />
-                <span className="window-hint">אותו קומפוננט, בעברית</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>

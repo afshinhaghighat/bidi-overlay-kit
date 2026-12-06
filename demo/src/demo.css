@@ -378,9 +378,6 @@ code {
   justify-self: end;
   border-color: color-mix(in srgb, var(--rtl) 30%, var(--line));
 }
-.window.he {
-  justify-self: center;
-}
 .window-bar {
   display: flex;
   align-items: center;
