@@ -372,7 +372,7 @@ const FEATURES: Array<{ icon: string; title: string; body: string }> = [
   { icon: '⤢', title: 'Flip, shift and fit', body: 'Stays inside the viewport near either edge. Flips to the other side when space runs out and caps its height to what is left.' },
   { icon: '↻', title: 'Scroll and resize', body: 'Repositions on scroll in nested containers, on window resize and on layout shifts.' },
   { icon: '⌨', title: 'Mirrored keyboard', body: 'WAI-ARIA menu button with submenus. ← and → swap in RTL, Escape closes one level, Tab moves on cleanly.' },
-  { icon: '⧉', title: 'Portal-safe', body: 'Rendered at the end of <body>, carrying the trigger’s dir with it, so Persian and Hebrew text renders correctly.' },
+  { icon: '⧉', title: 'Portal-safe', body: 'Rendered at the end of <body>, carrying the trigger’s dir with it, so Persian text renders correctly.' },
 ];
 
 export function App() {
@@ -505,7 +505,7 @@ export function App() {
         <Section
           id="scroll"
           title="Scroll containers"
-          lead="Persian, English, Hebrew and mixed fixtures inside overflow containers. Scroll with a menu open and it follows its trigger. Menus near the bottom flip upward."
+          lead="Persian, English and mixed fixtures inside overflow containers. Scroll with a menu open and it follows its trigger. Menus near the bottom flip upward."
         >
           <ScrollFixtures />
         </Section>
