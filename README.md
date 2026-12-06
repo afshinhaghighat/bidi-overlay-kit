@@ -9,7 +9,7 @@
 
 **▶ Live demo: [afshinhaghighat.github.io/bidi-overlay-kit](https://afshinhaghighat.github.io/bidi-overlay-kit/)**
 
-[![Bidi Overlay Kit demo: the same menu component open in a Hebrew toolbar, cascading its submenu to the left](./docs/images/demo-hero.png)](https://afshinhaghighat.github.io/bidi-overlay-kit/)
+[![Bidi Overlay Kit demo: the same menu component open in a Persian toolbar set in Lahzeh, cascading its submenu to the left](./docs/images/demo-hero.png)](https://afshinhaghighat.github.io/bidi-overlay-kit/)
 
 You describe where an overlay goes in *logical* terms, such as `block-end-start` ("below the trigger,
 aligned to its start edge"). The kit reads each trigger's computed text direction and turns that
