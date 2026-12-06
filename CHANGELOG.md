@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Demo: refreshed color palette (lapis and saffron) and typography (Open Sans).
+- Demo: Persian text now uses the Lahzeh variable typeface, self-hosted and scoped to Persian characters.
 
 ## [0.1.0] - 2026-12-03
 
