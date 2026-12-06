@@ -123,7 +123,6 @@ function Playground() {
             options={[
               { value: 'en', label: 'English' },
               { value: 'fa', label: 'فارسی' },
-              { value: 'he', label: 'עברית' },
             ]}
           />
         </label>
@@ -186,16 +185,12 @@ function MixedPage() {
         <h3>Release notes, week 49</h3>
         <p>
           This English article embeds toolbars written in other directions. Each menu reads the direction of its own
-          trigger, so the Persian and Hebrew menus open to their logical start and their submenus cascade to the left,
+          trigger, so the Persian menu opens to its logical start and its submenus cascade to the left,
           while the English menu cascades to the right.
         </p>
         <div className="toolbar" dir="rtl" lang="fa">
           <span className="toolbar-label">نوار ابزار فارسی</span>
           <FileMenu lang="fa" onSelect={setLast} />
-        </div>
-        <div className="toolbar" dir="rtl" lang="he">
-          <span className="toolbar-label">סרגל כלים בעברית</span>
-          <FileMenu lang="he" onSelect={setLast} />
         </div>
         <div className="doc nested" dir="rtl" lang="fa">
           <p>
@@ -216,7 +211,6 @@ function ScrollFixtures() {
   const boxes: Array<{ lang: Lang; dir: Direction; title: string }> = [
     { lang: 'fa', dir: 'rtl', title: 'فارسی · RTL' },
     { lang: 'en', dir: 'ltr', title: 'English · LTR' },
-    { lang: 'he', dir: 'rtl', title: 'עברית · RTL' },
   ];
   return (
     <div className="scroll-grid">
