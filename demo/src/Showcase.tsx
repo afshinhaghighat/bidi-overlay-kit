@@ -10,6 +10,7 @@ import {
   type Direction,
   type LogicalPlacement,
 } from 'bidi-overlay-kit';
+import { Keyboard } from 'lucide-react';
 import { FileMenu, copy } from './Menus';
 
 /* ------------------------------------------------------------------ */
@@ -253,7 +254,7 @@ export function KeyboardLab() {
       </div>
       <div className="hud" aria-live="polite">
         <div className={`hud-key${last ? ' pulse' : ''}`} key={id.current}>
-          {last ?? '⌨'}
+          {last ?? <Keyboard size={22} aria-hidden="true" />}
         </div>
         <ol className="hud-log">
           {log.length === 0 && <li className="muted">Focus a menu button and use the keyboard. Each key and what it did shows up here.</li>}
