@@ -218,7 +218,11 @@ function ScrollFixtures() {
         <div key={b.title} className="scroll-box" dir={b.dir} lang={b.lang} tabIndex={0} aria-label={`${b.title} scroll container`}>
           <div className="scroll-inner">
             <strong>{b.title}</strong>
-            <p className="muted">Scroll this box or the page with a menu open. The menu follows its trigger.</p>
+            <p className="muted">
+              {b.lang === 'fa'
+                ? 'این جعبه یا صفحه را با یک منوی باز اسکرول کنید. منو همراه دکمه‌اش جابه‌جا می‌شود.'
+                : 'Scroll this box or the page with a menu open. The menu follows its trigger.'}
+            </p>
             <div className="spacer" />
             <FileMenu lang={b.lang} />
             <div className="spacer" />
