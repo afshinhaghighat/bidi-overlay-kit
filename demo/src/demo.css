@@ -104,16 +104,13 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.6 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 16px/1.6 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 :lang(fa) {
-  /* No allowed web font covers Persian script, so Persian falls back to the system's own font. */
-  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-}
-:lang(he) {
-  font-family: 'Open Sans', system-ui, sans-serif; /* Open Sans covers Hebrew */
+  /* Lahzeh only covers Persian (Arabic-block) code points (see fonts.css), so Latin inside Persian copy stays in Open Sans. */
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 a {
   color: var(--ltr);
@@ -292,7 +289,7 @@ code {
   color: var(--muted-fg);
 }
 .hero h1 {
-  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-weight: 700;
   font-size: clamp(2.3rem, 5.2vw, 3.9rem);
   line-height: 1.08;
@@ -338,7 +335,7 @@ code {
   opacity: 0.5;
 }
 .install-copy {
-  font-family: 'Open Sans', sans-serif;
+  font-family: 'Lahzeh', 'Open Sans', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 8px;
@@ -377,9 +374,6 @@ code {
 .window.rtl {
   justify-self: end;
   border-color: color-mix(in srgb, var(--rtl) 30%, var(--line));
-}
-.window.he {
-  justify-self: center;
 }
 .window-bar {
   display: flex;
@@ -460,7 +454,7 @@ code {
   padding-block: 56px 8px;
 }
 .section h2 {
-  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-weight: 700;
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 3.2vw, 2.1rem);
@@ -765,7 +759,7 @@ code {
   padding: 24px;
 }
 .doc h3 {
-  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Lahzeh', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   margin-block-start: 0;
 }
 .doc.nested {
@@ -973,7 +967,8 @@ kbd {
   color: #fff;
   border-color: #0f9f6e;
   border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Monospace fonts have no Persian glyphs; Lahzeh keeps the letters joined. */
+  font-family: 'Lahzeh', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 .bok-menu.theme-midnight {
   --bok-bg: #1b2034;

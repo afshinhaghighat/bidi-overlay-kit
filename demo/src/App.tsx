@@ -123,7 +123,6 @@ function Playground() {
             options={[
               { value: 'en', label: 'English' },
               { value: 'fa', label: 'فارسی' },
-              { value: 'he', label: 'עברית' },
             ]}
           />
         </label>
@@ -186,16 +185,12 @@ function MixedPage() {
         <h3>Release notes, week 49</h3>
         <p>
           This English article embeds toolbars written in other directions. Each menu reads the direction of its own
-          trigger, so the Persian and Hebrew menus open to their logical start and their submenus cascade to the left,
+          trigger, so the Persian menu opens to its logical start and its submenus cascade to the left,
           while the English menu cascades to the right.
         </p>
         <div className="toolbar" dir="rtl" lang="fa">
           <span className="toolbar-label">نوار ابزار فارسی</span>
           <FileMenu lang="fa" onSelect={setLast} />
-        </div>
-        <div className="toolbar" dir="rtl" lang="he">
-          <span className="toolbar-label">סרגל כלים בעברית</span>
-          <FileMenu lang="he" onSelect={setLast} />
         </div>
         <div className="doc nested" dir="rtl" lang="fa">
           <p>
@@ -216,7 +211,6 @@ function ScrollFixtures() {
   const boxes: Array<{ lang: Lang; dir: Direction; title: string }> = [
     { lang: 'fa', dir: 'rtl', title: 'فارسی · RTL' },
     { lang: 'en', dir: 'ltr', title: 'English · LTR' },
-    { lang: 'he', dir: 'rtl', title: 'עברית · RTL' },
   ];
   return (
     <div className="scroll-grid">
@@ -224,7 +218,11 @@ function ScrollFixtures() {
         <div key={b.title} className="scroll-box" dir={b.dir} lang={b.lang} tabIndex={0} aria-label={`${b.title} scroll container`}>
           <div className="scroll-inner">
             <strong>{b.title}</strong>
-            <p className="muted">Scroll this box or the page with a menu open. The menu follows its trigger.</p>
+            <p className="muted">
+              {b.lang === 'fa'
+                ? 'این جعبه یا صفحه را با یک منوی باز اسکرول کنید. منو همراه دکمه‌اش جابه‌جا می‌شود.'
+                : 'Scroll this box or the page with a menu open. The menu follows its trigger.'}
+            </p>
             <div className="spacer" />
             <FileMenu lang={b.lang} />
             <div className="spacer" />
@@ -378,7 +376,7 @@ const FEATURES: Array<{ icon: string; title: string; body: string }> = [
   { icon: '⤢', title: 'Flip, shift and fit', body: 'Stays inside the viewport near either edge. Flips to the other side when space runs out and caps its height to what is left.' },
   { icon: '↻', title: 'Scroll and resize', body: 'Repositions on scroll in nested containers, on window resize and on layout shifts.' },
   { icon: '⌨', title: 'Mirrored keyboard', body: 'WAI-ARIA menu button with submenus. ← and → swap in RTL, Escape closes one level, Tab moves on cleanly.' },
-  { icon: '⧉', title: 'Portal-safe', body: 'Rendered at the end of <body>, carrying the trigger’s dir with it, so Persian and Hebrew text renders correctly.' },
+  { icon: '⧉', title: 'Portal-safe', body: 'Rendered at the end of <body>, carrying the trigger’s dir with it, so Persian text renders correctly.' },
 ];
 
 export function App() {
@@ -459,18 +457,6 @@ export function App() {
                 <span className="window-hint">باز شدن به چپ، ← برای زیرمنو</span>
               </div>
             </div>
-            <div className="window he" dir="rtl" lang="he">
-              <div className="window-bar">
-                <i />
-                <i />
-                <i />
-                <span dir="ltr">dir="rtl" lang="he"</span>
-              </div>
-              <div className="window-body">
-                <FileMenu lang="he" triggerClassName="btn btn-rtl" />
-                <span className="window-hint">אותו קומפוננט, בעברית</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -523,7 +509,7 @@ export function App() {
         <Section
           id="scroll"
           title="Scroll containers"
-          lead="Persian, English, Hebrew and mixed fixtures inside overflow containers. Scroll with a menu open and it follows its trigger. Menus near the bottom flip upward."
+          lead="Persian, English and mixed fixtures inside overflow containers. Scroll with a menu open and it follows its trigger. Menus near the bottom flip upward."
         >
           <ScrollFixtures />
         </Section>
