@@ -967,7 +967,8 @@ kbd {
   color: #fff;
   border-color: #0f9f6e;
   border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Monospace fonts have no Persian glyphs; Lahzeh keeps the letters joined. */
+  font-family: 'Lahzeh', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 .bok-menu.theme-midnight {
   --bok-bg: #1b2034;
