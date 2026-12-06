@@ -392,6 +392,8 @@ Persian text in the demo is set in [Lahzeh](https://fontiran.com) by Hossein Hei
 variable Persian-Latin typeface used under license and self-hosted in `demo/public/fonts/lahzeh/`.
 The font is only part of the demo site, not the npm package.
 
+Demo icons come from [Lucide](https://lucide.dev) (ISC license).
+
 ## License
 
 [MIT](./LICENSE) © [Afshin Haghighatnia](https://afshin.dev)

@@ -607,7 +607,7 @@ import 'bidi-overlay-kit/styles.css'; // optional theme
             <Logo /> Bidi Overlay Kit
           </span>
           <span>
-            MIT © <a href="https://afshin.dev">Afshin Haghighatnia</a> · <a href={REPO}>GitHub</a> · <a href={NPM}>npm</a>
+            MIT © <a href="https://afshin.dev">Afshin Haghighatnia</a> · <a href={REPO}>GitHub</a> · <a href={NPM}>npm</a> · Icons by <a href="https://lucide.dev">Lucide</a>
           </span>
         </div>
       </footer>
