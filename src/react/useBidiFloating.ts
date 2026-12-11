@@ -147,6 +147,10 @@ export function useBidiFloating(options: UseBidiFloatingOptions = {}): UseBidiFl
     strategy,
     middleware,
     platform: ltrPlatform,
+    // Position with top/left instead of a transform. A CSS `scale` or `translate` entry
+    // animation would otherwise multiply into the positioning transform and slide the
+    // overlay from the wrong side.
+    transform: false,
     whileElementsMounted: autoUpdate,
   });
 

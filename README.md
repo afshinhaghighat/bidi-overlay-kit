@@ -206,7 +206,7 @@ function Tooltip({ label, children }) {
                      x / y + final physical placement ('top-end' if flipped)
                                                      │ toLogicalPlacement()
                                                      ▼
-          <div dir="rtl" data-placement="block-start-start" style="transform: translate(x, y)">
+          <div dir="rtl" data-placement="block-start-start" style="left: x; top: y">
 ```
 
 1. **Direction per trigger.** `getDirection(trigger)` reads the computed `direction`. A

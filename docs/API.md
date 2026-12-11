@@ -190,7 +190,7 @@ function useBidiFloating(options?: UseBidiFloatingOptions): UseBidiFloatingRetur
 | --- | --- | --- |
 | `setReference` | `(node) => void` | Callback ref for the trigger. Virtual elements work too, but then pass `dir`. |
 | `setFloating` | `(node) => void` | Callback ref for the overlay |
-| `floatingStyles` | `CSSProperties` | Spread onto the overlay |
+| `floatingStyles` | `CSSProperties` | Spread onto the overlay (`position`, `left`, `top`; no `transform`, so your own `transform`/`scale` animations are free) |
 | `dir` | `'ltr' \| 'rtl'` | Put it on the overlay as `dir={f.dir}` |
 | `placement` | `LogicalPlacement` | Final placement after flip, in logical terms |
 | `physicalPlacement` | `PhysicalPlacement` | Final Floating UI placement |
