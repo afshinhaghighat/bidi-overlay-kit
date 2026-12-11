@@ -1,18 +1,8 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/).
+All notable changes to this project are recorded here, one entry per release. Versions follow [Semantic Versioning](https://semver.org): fixes are patch releases and new features are minor releases. While the version is 0.x, breaking changes bump the minor version and are marked **Breaking:**. How releases are made is described in [RELEASING.md](RELEASING.md).
 
-## [Unreleased]
-
-### Changed
-
-- Demo: refreshed color palette (lapis and saffron) and typography (Open Sans).
-- Demo: Persian text now uses the Lahzeh variable typeface, self-hosted and scoped to Persian characters.
-- Demo: every right-to-left sample is now Persian; the Hebrew samples were removed.
-
-## [0.1.0] - 2026-12-03
+## [0.1.0](https://github.com/afshinhaghighat/bidi-overlay-kit/releases/tag/v0.1.0) - 2026-12-03
 
 ### Added
 
@@ -29,5 +19,3 @@ All notable changes to this project are documented here. The format follows
 - Optional stylesheet `bidi-overlay-kit/styles.css` built with CSS logical properties.
 - Demo site with Persian, Hebrew, English and mixed-direction fixtures, plus a
   browser acceptance suite and a clean-consumer install smoke test.
-
-[0.1.0]: https://github.com/afshinhaghighat/bidi-overlay-kit/releases/tag/v0.1.0
