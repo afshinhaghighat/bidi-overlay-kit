@@ -1,6 +1,6 @@
 {
   "name": "bidi-overlay-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Direction-aware React menus and popovers that position and navigate correctly in RTL, LTR and mixed-direction pages. Logical placements, Floating UI under the hood.",
   "keywords": [
     "rtl",
