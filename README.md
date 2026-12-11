@@ -379,7 +379,8 @@ and watch the readout while you resize the window.
 ## Browser support
 
 Evergreen browsers (Chrome/Edge 105+, Firefox 110+, Safari 16.4+). The optional stylesheet uses
-`:dir()` to mirror the submenu chevron. Everything else works without it.
+`:dir()` to point the submenu chevron towards the inline end (left in RTL), with a `[dir]` fallback
+for browsers that lack it. Everything else works without the stylesheet.
 
 ## Contributing
 
