@@ -132,16 +132,41 @@
   color: var(--bok-muted);
 }
 
+/*
+ * Entry animation: the overlay fades in, grows from the trigger (transform-origin) and slides a few
+ * pixels towards the trigger, so it rises up to a trigger above it and drops down to one below it.
+ * The slide follows the final physical side, so it is still right after a flip.
+ */
+.bok-menu,
+.bok-popover {
+  --bok-enter-distance: 6px;
+  --bok-enter-x: 0px;
+  --bok-enter-y: 0px;
+}
+:is(.bok-menu, .bok-popover)[data-physical-placement^='bottom'] {
+  --bok-enter-y: var(--bok-enter-distance);
+}
+:is(.bok-menu, .bok-popover)[data-physical-placement^='top'] {
+  --bok-enter-y: calc(-1 * var(--bok-enter-distance));
+}
+:is(.bok-menu, .bok-popover)[data-physical-placement^='left'] {
+  --bok-enter-x: calc(-1 * var(--bok-enter-distance));
+}
+:is(.bok-menu, .bok-popover)[data-physical-placement^='right'] {
+  --bok-enter-x: var(--bok-enter-distance);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .bok-menu[data-state='open'],
   .bok-popover[data-state='open'] {
-    animation: bok-in 120ms ease-out;
+    animation: bok-in 140ms ease-out;
   }
 }
 
 @keyframes bok-in {
   from {
     opacity: 0;
-    scale: 0.97; /* individual property: does not fight Floating UI's positioning transform */
+    scale: 0.97;
+    translate: var(--bok-enter-x) var(--bok-enter-y);
   }
 }
