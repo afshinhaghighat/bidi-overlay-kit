@@ -116,6 +116,31 @@ for (const viewport of [
     await page.keyboard.press('Escape');
   }
 
+  // Entry animation: runs with motion enabled, then the rest of the suite goes back to reduced motion.
+  {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.getByTestId('toggle-trigger').focus();
+    await page.keyboard.press('ArrowDown');
+    await settle(page);
+    const enter = await page.getByTestId('toggle-menu').evaluate((menu) => {
+      const trigger = document.querySelector('[data-testid="toggle-trigger"]').getBoundingClientRect();
+      const anim = menu.getAnimations()[0];
+      if (!anim) return { ok: false, detail: 'no entry animation' };
+      anim.pause();
+      anim.currentTime = 0;
+      const first = menu.getBoundingClientRect();
+      anim.finish();
+      const last = menu.getBoundingClientRect();
+      const side = menu.dataset.physicalPlacement.split('-')[0];
+      // A menu below the trigger starts lower and rises; one above starts higher and drops.
+      const ok = side === 'bottom' ? first.top >= trigger.bottom && first.top > last.top : first.bottom < last.bottom;
+      return { ok, detail: `${side}: first.top=${first.top.toFixed(1)} final.top=${last.top.toFixed(1)} trigger.bottom=${trigger.bottom.toFixed(1)}` };
+    });
+    check(`A2 [${viewport.label}] Entry animation slides in from the menu's own side`, enter.ok, enter.detail);
+    await page.keyboard.press('Escape');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+  }
+
   // A2: LTR → RTL mirroring with keyboard access preserved.
   {
     const trigger = page.getByTestId('toggle-trigger');
