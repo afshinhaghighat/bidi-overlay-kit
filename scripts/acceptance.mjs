@@ -48,6 +48,14 @@ async function box(page, testId) {
   return { left: b.x, top: b.y, right: b.x + b.width, bottom: b.y + b.height, width: b.width, height: b.height };
 }
 
+// Which Lucide chevron the submenu trigger's ::after draws: 'right' (m9 18…) or 'left' (m15 18…).
+async function chevron(page, menuTestId) {
+  return page.getByTestId(menuTestId).locator('[aria-haspopup="menu"]').first().evaluate((el) => {
+    const mask = getComputedStyle(el, '::after').maskImage || getComputedStyle(el, '::after').webkitMaskImage;
+    return mask.includes('m9 18') ? 'right' : mask.includes('m15 18') ? 'left' : `unknown (${mask.slice(0, 40)})`;
+  });
+}
+
 async function settle(page) {
   // Floating UI computes asynchronously; wait two frames.
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -123,6 +131,8 @@ for (const viewport of [
       near(m.left, t.left) || (shiftedLtr && near(m.right, vw - PADDING)),
       `menu.left=${m.left.toFixed(1)} trigger.left=${t.left.toFixed(1)}${shiftedLtr ? ' shifted' : ''}`,
     );
+    const ltrChevron = await chevron(page, 'toggle-menu');
+    check(`A2 [${viewport.label}] LTR: submenu chevron points right`, ltrChevron === 'right', ltrChevron);
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown'); // "Open recent"
     await page.keyboard.press('ArrowRight');
@@ -148,6 +158,8 @@ for (const viewport of [
       near(m.right, t.right) || (shiftedRtl && near(m.left, PADDING)),
       `menu.right=${m.right.toFixed(1)} trigger.right=${t.right.toFixed(1)}${shiftedRtl ? ' shifted' : ''}`,
     );
+    const rtlChevron = await chevron(page, 'toggle-menu');
+    check(`A2 [${viewport.label}] RTL: submenu chevron points left`, rtlChevron === 'left', rtlChevron);
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowRight'); // must NOT open in RTL
