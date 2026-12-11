@@ -26,7 +26,7 @@ says which edge of the trigger it lines up with along the other axis.
 
 ### Supported alignment examples
 
-![All 12 logical placements around one RTL trigger](./images/placement-compass.png)
+![All 12 logical placements around one RTL trigger](./images/placement-compass-v2.png)
 
 | Logical | LTR | RTL | Picture (T = trigger, ▭ = overlay) |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ function useBidiFloating(options?: UseBidiFloatingOptions): UseBidiFloatingRetur
 | --- | --- | --- |
 | `setReference` | `(node) => void` | Callback ref for the trigger. Virtual elements work too, but then pass `dir`. |
 | `setFloating` | `(node) => void` | Callback ref for the overlay |
-| `floatingStyles` | `CSSProperties` | Spread onto the overlay |
+| `floatingStyles` | `CSSProperties` | Spread onto the overlay (`position`, `left`, `top`; no `transform`, so your own `transform`/`scale` animations are free) |
 | `dir` | `'ltr' \| 'rtl'` | Put it on the overlay as `dir={f.dir}` |
 | `placement` | `LogicalPlacement` | Final placement after flip, in logical terms |
 | `physicalPlacement` | `PhysicalPlacement` | Final Floating UI placement |

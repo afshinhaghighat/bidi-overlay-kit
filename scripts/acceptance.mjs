@@ -48,6 +48,14 @@ async function box(page, testId) {
   return { left: b.x, top: b.y, right: b.x + b.width, bottom: b.y + b.height, width: b.width, height: b.height };
 }
 
+// Which Lucide chevron the submenu trigger's ::after draws: 'right' (m9 18…) or 'left' (m15 18…).
+async function chevron(page, menuTestId) {
+  return page.getByTestId(menuTestId).locator('[aria-haspopup="menu"]').first().evaluate((el) => {
+    const mask = getComputedStyle(el, '::after').maskImage || getComputedStyle(el, '::after').webkitMaskImage;
+    return mask.includes('m9 18') ? 'right' : mask.includes('m15 18') ? 'left' : `unknown (${mask.slice(0, 40)})`;
+  });
+}
+
 async function settle(page) {
   // Floating UI computes asynchronously; wait two frames.
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -108,6 +116,31 @@ for (const viewport of [
     await page.keyboard.press('Escape');
   }
 
+  // Entry animation: runs with motion enabled, then the rest of the suite goes back to reduced motion.
+  {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.getByTestId('toggle-trigger').focus();
+    await page.keyboard.press('ArrowDown');
+    await settle(page);
+    const enter = await page.getByTestId('toggle-menu').evaluate((menu) => {
+      const trigger = document.querySelector('[data-testid="toggle-trigger"]').getBoundingClientRect();
+      const anim = menu.getAnimations()[0];
+      if (!anim) return { ok: false, detail: 'no entry animation' };
+      anim.pause();
+      anim.currentTime = 0;
+      const first = menu.getBoundingClientRect();
+      anim.finish();
+      const last = menu.getBoundingClientRect();
+      const side = menu.dataset.physicalPlacement.split('-')[0];
+      // A menu below the trigger starts lower and rises; one above starts higher and drops.
+      const ok = side === 'bottom' ? first.top >= trigger.bottom && first.top > last.top : first.bottom < last.bottom;
+      return { ok, detail: `${side}: first.top=${first.top.toFixed(1)} final.top=${last.top.toFixed(1)} trigger.bottom=${trigger.bottom.toFixed(1)}` };
+    });
+    check(`A2 [${viewport.label}] Entry animation slides in from the menu's own side`, enter.ok, enter.detail);
+    await page.keyboard.press('Escape');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+  }
+
   // A2: LTR → RTL mirroring with keyboard access preserved.
   {
     const trigger = page.getByTestId('toggle-trigger');
@@ -123,6 +156,8 @@ for (const viewport of [
       near(m.left, t.left) || (shiftedLtr && near(m.right, vw - PADDING)),
       `menu.left=${m.left.toFixed(1)} trigger.left=${t.left.toFixed(1)}${shiftedLtr ? ' shifted' : ''}`,
     );
+    const ltrChevron = await chevron(page, 'toggle-menu');
+    check(`A2 [${viewport.label}] LTR: submenu chevron points right`, ltrChevron === 'right', ltrChevron);
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown'); // "Open recent"
     await page.keyboard.press('ArrowRight');
@@ -148,6 +183,8 @@ for (const viewport of [
       near(m.right, t.right) || (shiftedRtl && near(m.left, PADDING)),
       `menu.right=${m.right.toFixed(1)} trigger.right=${t.right.toFixed(1)}${shiftedRtl ? ' shifted' : ''}`,
     );
+    const rtlChevron = await chevron(page, 'toggle-menu');
+    check(`A2 [${viewport.label}] RTL: submenu chevron points left`, rtlChevron === 'left', rtlChevron);
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowRight'); // must NOT open in RTL
