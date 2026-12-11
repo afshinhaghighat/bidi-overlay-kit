@@ -26,7 +26,7 @@ says which edge of the trigger it lines up with along the other axis.
 
 ### Supported alignment examples
 
-![All 12 logical placements around one RTL trigger](./images/placement-compass.png)
+![All 12 logical placements around one RTL trigger](./images/placement-compass-v2.png)
 
 | Logical | LTR | RTL | Picture (T = trigger, ▭ = overlay) |
 | --- | --- | --- | --- |
